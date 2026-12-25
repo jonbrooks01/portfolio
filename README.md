@@ -22,6 +22,6 @@ npm test
 npm run build
 ```
 
-`public/_redirects` lets Netlify open pages such as `/about` directly.
+`public/_redirects` sends old links such as `/about` to the main page.
 
-Based on a portfolio template by [Dorota1997](https://github.com/Dorota1997) and Code Fellows.
+The project images live in `public/images`, and the project charts are in `src/components/Figures.js`.

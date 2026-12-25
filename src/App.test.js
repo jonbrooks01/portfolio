@@ -1,16 +1,20 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
 import App from "./App";
 import { earlierProjects, experience, projects } from "./data/portfolio";
 
-const show = (path) => render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
-
 beforeEach(() => localStorage.clear());
 
-test("home page lists every project and role", () => {
-  show("/");
+test("page lists every project and role", () => {
+  render(<App />);
   [...projects, ...experience].forEach((item) =>
     expect(screen.getByRole("heading", { name: item.title })).toBeInTheDocument()
+  );
+});
+
+test("menu links point to sections on the page", () => {
+  const { container } = render(<App />);
+  container.querySelectorAll("nav a").forEach((link) =>
+    expect(container.querySelector(link.getAttribute("href"))).not.toBeNull()
   );
 });
 
@@ -20,13 +24,8 @@ test("project links point to different repositories", () => {
   expect(new Set(urls).size).toBe(urls.length);
 });
 
-test("about page opens directly", () => {
-  show("/about");
-  expect(screen.getByRole("heading", { name: "About me" })).toBeInTheDocument();
-});
-
 test("theme button switches to dark", () => {
-  show("/");
-  fireEvent.click(screen.getByRole("button", { name: "Switch to dark theme" }));
+  render(<App />);
+  fireEvent.click(screen.getByRole("button", { name: "Dark theme" }));
   expect(document.body).toHaveAttribute("data-theme", "dark");
 });

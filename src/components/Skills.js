@@ -3,16 +3,16 @@ import { skills } from "../data/portfolio";
 
 export default function Skills() {
   return (
-    <section id="skills">
-      <h2 className="section-title">Skills</h2>
-      <ul className="skill-list">
-        {skills.map((skill) => (
-          <li key={skill.name}>
-            <i className={skill.icon} aria-hidden="true"></i>
-            {skill.name}
-          </li>
+    <section id="skills" className="wrap">
+      <h2>Skills</h2>
+      <dl>
+        {skills.map(({ group, items }) => (
+          <div key={group}>
+            <dt>{group}</dt>
+            <dd>{items.join(", ")}</dd>
+          </div>
         ))}
-      </ul>
+      </dl>
     </section>
   );
 }

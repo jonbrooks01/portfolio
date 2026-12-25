@@ -1,40 +1,35 @@
 import React from "react";
 import { earlierProjects, projects } from "../data/portfolio";
+import Figure from "./Figures";
 
 export default function Projects() {
   return (
-    <section id="portfolio">
-      <h2 className="section-title">Projects</h2>
-      <div className="project-grid">
-        {projects.map((project) => (
-          <article className="project-card" key={project.title}>
+    <section id="projects" className="wrap">
+      <h2>Projects</h2>
+      {projects.map((project) => (
+        <article className="project" key={project.id}>
+          <div>
             <h3>{project.title}</h3>
-            <span className="project-date">{project.date}</span>
+            <p className="built-with">{project.date}. {project.technologies.join(", ")}</p>
             <p>{project.description}</p>
-            <ul className="tags">
-              {project.technologies.map((tech) => (
-                <li key={tech}>{tech}</li>
-              ))}
-            </ul>
             {project.url && (
               <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} on GitHub`}>
-                <i className="fab fa-github" aria-hidden="true"></i> View on GitHub
+                View on GitHub
               </a>
             )}
-          </article>
+          </div>
+          <Figure id={project.id} />
+        </article>
+      ))}
+      <p className="earlier">
+        Earlier work from 2023:{" "}
+        {earlierProjects.map((project, i) => (
+          <React.Fragment key={project.title}>
+            <a href={project.url} target="_blank" rel="noopener noreferrer">{project.title}</a>
+            {` (${project.technologies})${i < earlierProjects.length - 1 ? "; " : "."}`}
+          </React.Fragment>
         ))}
-      </div>
-      <div className="earlier">
-        <h3>Earlier projects (2023)</h3>
-        <ul>
-          {earlierProjects.map((project) => (
-            <li key={project.title}>
-              <a href={project.url} target="_blank" rel="noopener noreferrer">{project.title}</a>
-              {" "}({project.technologies})
-            </li>
-          ))}
-        </ul>
-      </div>
+      </p>
     </section>
   );
 }

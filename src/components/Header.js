@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { NavLink } from "react-router-dom";
 import { profile } from "../data/portfolio";
 
 function savedTheme() {
@@ -24,18 +23,28 @@ export default function Header() {
   }, [theme]);
 
   return (
-    <header>
-      <nav aria-label="Main">
-        <NavLink to="/" end>Home</NavLink>
-        <NavLink to="/about">About</NavLink>
-        <button type="button" onClick={() => setTheme(next)} aria-label={`Switch to ${next} theme`}>
-          <i className={theme === "dark" ? "fas fa-sun" : "fas fa-moon"} aria-hidden="true"></i>
+    <header className="hero">
+      <nav className="wrap" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <button type="button" onClick={() => setTheme(next)}>
+          {next === "dark" ? "Dark theme" : "Light theme"}
         </button>
       </nav>
-      <div className="hero">
-        <i className="fas fa-laptop-code hero-icon" aria-hidden="true"></i>
-        <h1>{profile.name}</h1>
-        <p>{profile.title}</p>
+      <div className="wrap hero-layout">
+        <div className="hero-text">
+          <h1>{profile.name}</h1>
+          <p className="intro">{profile.intro}</p>
+          <p>{profile.about}</p>
+          <p>{profile.goal}</p>
+          <p className="hero-links">
+            {profile.links.map((link) => (
+              <a key={link.name} href={link.url} target="_blank" rel="noopener noreferrer">{link.name}</a>
+            ))}
+          </p>
+        </div>
+        <img src={profile.image} alt={profile.name} width="760" height="1036" />
       </div>
     </header>
   );
