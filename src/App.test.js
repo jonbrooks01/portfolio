@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import App from "./App";
-import { experience, projects } from "./data/portfolio";
+import { earlierProjects, experience, projects } from "./data/portfolio";
 
 const show = (path) => render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
 
@@ -14,9 +14,10 @@ test("home page lists every project and role", () => {
   );
 });
 
-test("every project links to its own repository", () => {
-  projects.forEach((p) => expect(p.url).toMatch(/^https:\/\/github\.com\/[^/]+\/[^/]+$/));
-  expect(new Set(projects.map((p) => p.url)).size).toBe(projects.length);
+test("project links point to different repositories", () => {
+  const urls = [...projects, ...earlierProjects].map((p) => p.url).filter(Boolean);
+  urls.forEach((url) => expect(url).toMatch(/^https:\/\/github\.com\/[^/]+\/[^/]+$/));
+  expect(new Set(urls).size).toBe(urls.length);
 });
 
 test("about page opens directly", () => {

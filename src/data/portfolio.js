@@ -15,55 +15,36 @@ export const profile = {
   ],
 };
 
+// "url" is optional. Leave it out until a project has a public link.
 export const projects = [
+  {
+    title: "Credit Card Fraud Detection",
+    date: "2026",
+    description:
+      "A random forest model trained on nearly 1 million synthetic card transactions, where only 0.1% are fraud. On the test set, the baseline model caught 118 of 198 fraud cases with 92% precision. Tuned with 5-fold cross-validation and grid search.",
+    technologies: ["Python", "scikit-learn", "Machine learning"],
+  },
+  {
+    title: "The Lean Kitchen",
+    date: "2026",
+    description:
+      "A meal-planning web app with 958 gluten-free recipes. It builds a weekly plan, combines the shopping list, and scales recipes to the number of people. Built with help from Claude, an AI assistant.",
+    technologies: ["JavaScript", "HTML", "CSS"],
+  },
   {
     title: "Package Delivery Router",
     date: "2026",
     description:
       "A routing simulation that delivers 40 packages across three trucks with no missed deadlines in 123.3 miles, against a 140-mile limit. Includes a self-resizing hash table written from scratch and 27 automated tests.",
-    technologies: ["Python"],
+    technologies: ["Python", "Algorithms"],
     url: "https://github.com/jonbrooks01/Package-Delivery",
   },
-  {
-    title: "ToDo App",
-    date: "2023",
-    description:
-      "A task manager that sets who can edit and complete tasks based on each user's access level.",
-    technologies: ["JavaScript", "React", "SCSS", "MUI"],
-    url: "https://github.com/jonbrooks01/todo-app",
-  },
-  {
-    title: "War Games",
-    date: "2023",
-    description:
-      "A team project: a text-based strategy game where countries launch attacks, automated defenses respond, and players can message each other.",
-    technologies: ["JavaScript", "Node.js", "Socket.IO"],
-    url: "https://github.com/TechTrailblazers/warGames",
-  },
-  {
-    title: "Park Finder",
-    date: "2023",
-    description:
-      "A team project that helps travelers find parks near their destination, with current weather and user reviews.",
-    technologies: ["React", "Node.js", "MongoDB"],
-    url: "https://github.com/Code-301n30-CodeGenius-Studio/trip-advisor-frontend",
-  },
-  {
-    title: "Milkshakes R Us",
-    date: "2023",
-    description:
-      "A team project that recommends a milkshake based on a short quiz about the flavors you like.",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    url: "https://github.com/CodeFellows-201n30-Team1/MilkshakesRUs",
-  },
-  {
-    title: "Odd Duck",
-    date: "2023",
-    description:
-      "A product poll that charts how often each item was shown and how often it was picked.",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    url: "https://github.com/jonbrooks01/odd-duck",
-  },
+];
+
+export const earlierProjects = [
+  { title: "ToDo App", technologies: "React, MUI", url: "https://github.com/jonbrooks01/todo-app" },
+  { title: "War Games", technologies: "Node.js, Socket.IO", url: "https://github.com/TechTrailblazers/warGames" },
+  { title: "Park Finder", technologies: "React, Node.js, MongoDB", url: "https://github.com/Code-301n30-CodeGenius-Studio/trip-advisor-frontend" },
 ];
 
 export const skills = [
