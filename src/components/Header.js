@@ -32,19 +32,16 @@ export default function Header() {
           {next === "dark" ? "Dark theme" : "Light theme"}
         </button>
       </nav>
-      <div className="wrap hero-layout">
-        <div className="hero-text">
-          <h1>{profile.name}</h1>
-          <p className="intro">{profile.intro}</p>
-          <p>{profile.about}</p>
-          <p>{profile.goal}</p>
-          <p className="hero-links">
-            {profile.links.map((link) => (
-              <a key={link.name} href={link.url} target="_blank" rel="noopener noreferrer">{link.name}</a>
-            ))}
-          </p>
-        </div>
-        <img src={profile.image} alt={profile.name} width="760" height="1036" />
+      <div className="wrap hero-text">
+        <h1>{profile.name}</h1>
+        <p className="intro">{profile.intro}</p>
+        <p>{profile.about}</p>
+        <p>{profile.goal}</p>
+        <p className="hero-links">
+          {profile.links.map((link) => (
+            <a key={link.name} href={link.url} target="_blank" rel="noopener noreferrer">{link.name}</a>
+          ))}
+        </p>
       </div>
     </header>
   );

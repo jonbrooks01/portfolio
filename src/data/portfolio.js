@@ -7,7 +7,6 @@ export const profile = {
   about:
     "I started at the shipyard as a marine nuclear electrician and now supervise crews of 5 to 15 people. I like learning new technologies, and I bring the same care to code that I bring to work on Navy vessels.",
   goal: "I'm looking for a software role in defense or government technology.",
-  image: "/images/myProfile.jpg",
   links: [
     { name: "GitHub", url: "https://github.com/jonbrooks01" },
     { name: "LinkedIn", url: "https://www.linkedin.com/in/jonathan-brooks/" },
