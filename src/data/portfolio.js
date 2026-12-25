@@ -70,6 +70,9 @@ export const skills = [
   { name: "JavaScript", icon: "devicon-javascript-plain" },
   { name: "Python", icon: "devicon-python-plain" },
   { name: "Java", icon: "devicon-java-plain" },
+  { name: "TypeScript", icon: "devicon-typescript-plain" },
+  { name: "C++", icon: "devicon-cplusplus-plain" },
+  { name: "C", icon: "devicon-c-plain" },
   { name: "React", icon: "devicon-react-original" },
   { name: "Node.js", icon: "devicon-nodejs-plain" },
   { name: "Express", icon: "devicon-express-original" },
@@ -115,6 +118,6 @@ export const experience = [
     place: "United States Navy Reserve",
     dates: "Oct 2015 – Dec 2022",
     icon: "fas fa-anchor",
-    details: "Planned and led training for a command of 50 sailors.",
+    details: "Planned and led training for a command of about 50 sailors.",
   },
 ];
