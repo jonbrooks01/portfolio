@@ -1,17 +1,15 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client'; 
-import './index.scss';
-import App from './App';
-import * as serviceWorker from './serviceWorker';
-import 'bootstrap/dist/css/bootstrap.min.css';
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "@fortawesome/fontawesome-free/css/all.min.css";
+import "devicon/devicon.min.css";
+import "./index.scss";
+import "./App.scss";
+import App from "./App";
 
-/* GLOBAL VARIABLES */
-
-window.$primaryLanguage = 'en';
-window.$secondaryLanguage = 'pl';
-window.$primaryLanguageIconId = 'primary-lang-icon';
-window.$secondaryLanguageIconId = 'secondary-lang-icon';
-
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(<App />);
-serviceWorker.register();
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+);

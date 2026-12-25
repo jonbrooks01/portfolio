@@ -1,8 +1,31 @@
-import React from 'react';
-import { render } from '@testing-library/react';
-import App from './App';
+import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import App from "./App";
+import { experience, projects } from "./data/portfolio";
 
-it('renders without crashing', () => {
-  const div = document.createElement('div');
-  ReactDOM.render(<App />, div);
+const show = (path) => render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
+
+beforeEach(() => localStorage.clear());
+
+test("home page lists every project and role", () => {
+  show("/");
+  [...projects, ...experience].forEach((item) =>
+    expect(screen.getByRole("heading", { name: item.title })).toBeInTheDocument()
+  );
+});
+
+test("every project links to its own repository", () => {
+  projects.forEach((p) => expect(p.url).toMatch(/^https:\/\/github\.com\/[^/]+\/[^/]+$/));
+  expect(new Set(projects.map((p) => p.url)).size).toBe(projects.length);
+});
+
+test("about page opens directly", () => {
+  show("/about");
+  expect(screen.getByRole("heading", { name: "About me" })).toBeInTheDocument();
+});
+
+test("theme button switches to dark", () => {
+  show("/");
+  fireEvent.click(screen.getByRole("button", { name: "Switch to dark theme" }));
+  expect(document.body).toHaveAttribute("data-theme", "dark");
 });
