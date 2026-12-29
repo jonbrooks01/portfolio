@@ -25,11 +25,12 @@ test("an extra payment never costs more interest", () => {
   expect(extra.debtfree < base.debtfree).toBe(true);
 });
 
-test.each(["2026-01-01", "2027-02-28", "2028-02-29", "2026-12-31"])("demo data works on %s", (date) => {
+test.each(["2026-01-01", "2027-02-28", "2027-03-31", "2027-05-10", "2028-02-29", "2026-12-31"])("demo data works on %s", (date) => {
   const today = new Date(`${date}T12:00:00`);
   const demo = makeDemo(today);
   const result = project(demo.debts, demo.plan.months, none, demo.plan.comfortTarget, date.slice(0, 7));
   expect(result.debtfree).toBeTruthy();
   expect(demo.payments.every((p) => p.date <= date)).toBe(true);
+  expect(demo.payments.every((p) => new Date(`${p.date}T00:00:00Z`).toISOString().startsWith(p.date))).toBe(true);
   expect(demo.spending.every((s) => s.date <= date && s.amount > 0)).toBe(true);
 });

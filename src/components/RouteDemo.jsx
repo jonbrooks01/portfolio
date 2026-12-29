@@ -125,7 +125,7 @@ export default function RouteDemo() {
           {day.late.length > 0 && (
             <ul>
               {day.late.map((p) => (
-                <li key={p.id}>Package {p.id}: due {clock(p.deadline)}, arrives {clock(p.delivered)}</li>
+                <li key={p.id}>Package {p.id}: due {clock(p.deadline)}, arrives {p.delivered - p.deadline < 1 ? "less than a minute late" : clock(p.delivered)}</li>
               ))}
             </ul>
           )}

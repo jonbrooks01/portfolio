@@ -89,6 +89,7 @@ test("the debt demo takes a payment, imports transactions, and shows a what-if",
   await page.getByRole("tab", { name: "Spending" }).click();
   await page.getByRole("button", { name: "Use sample transactions" }).click();
   await page.getByRole("button", { name: "Read transactions" }).click();
+  expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
   await page.getByRole("button", { name: /^Import \d/ }).click();
   await expect(page.getByText(/^Saved \d+ purchases/)).toBeVisible();
   await page.getByRole("tab", { name: "What-if" }).click();

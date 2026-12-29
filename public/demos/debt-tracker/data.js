@@ -45,6 +45,8 @@ export function makeDemo(today = new Date()) {
   const ym = iso(today).slice(0, 7);
   const month = (n) => iso(new Date(today.getFullYear(), today.getMonth() + n, 1)).slice(0, 7);
 
+  const daysInMonth = (n) => new Date(today.getFullYear(), today.getMonth() + n + 1, 0).getDate();
+
   // id, name, kind, balance, balance at the start, minimum, APR, due day
   const debts = [
     ["easysplit", "EasySplit: laptop", "paylater", 312.5, 1250, 104.17, 0, 5],
@@ -69,7 +71,7 @@ export function makeDemo(today = new Date()) {
     for (const d of debts) {
       if (back === 0 && (d.paidOff || d.dueDay >= day - 1)) continue;
       const amount = d.id === "easysplit" || back === 0 || random() < 0.6 ? d.min : r2(d.min + Math.round(between(10, 90)));
-      payments.push({ id: `p${payments.length}`, debtId: d.id, debtName: d.name, date: `${month(-back)}-${pad(d.dueDay)}`, amount, applied: amount, note: amount > d.min ? "A little extra" : "", createdAt: "" });
+      payments.push({ id: `p${payments.length}`, debtId: d.id, debtName: d.name, date: `${month(-back)}-${pad(Math.min(d.dueDay, daysInMonth(-back)))}`, amount, applied: amount, note: amount > d.min ? "A little extra" : "", createdAt: "" });
     }
   const billpaid = { [ym]: { paid: Object.fromEntries(bills.filter((b) => b.dueDay < day - 1).map((b) => [b.id, `${ym}-${pad(b.dueDay)}`])) } };
 

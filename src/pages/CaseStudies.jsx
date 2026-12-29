@@ -157,7 +157,7 @@ export function KitchenPage() {
 
       <h2>How it is put together</h2>
       <p>Each recipe is defined once, in one file. The cards, planner, shopping list, search, and counts all read from it, so a corrected recipe is correct everywhere.</p>
-      <p>There is no server and no account. Plans and settings stay in the browser, with a backup file for moving them to another device.</p>
+      <p>It can run without a server or an account. Plans and settings are then kept in the browser, with a backup file for moving them to another device.</p>
 
       <h2>Keeping 958 recipes honest</h2>
       <p>Nobody can proofread that many recipes by eye every time something changes. Automated checks confirm that every recipe has ingredients, steps, and nutrition values, that "lean" recipes stay under 500 calories, and that suggested sides point to recipes that exist.</p>

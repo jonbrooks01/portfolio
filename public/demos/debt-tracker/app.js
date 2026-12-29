@@ -330,14 +330,14 @@ function importCard() {
     <div class="card-b">
       <div class="totals small num"><div><span class="muted">Spending (${cnt("s:")})</span><b>${money(sum("s:"), true)}</b></div><div><span class="muted">Debt payments (${cnt("d:")})</span><b>${money(sum("d:"), true)}</b></div><div><span class="muted">Bills (${cnt("b:")})</span><b>${money(sum("b:"), true)}</b></div></div>
       ${nMins || nBills ? `<p class="note"><b>This import covers ${nMins} minimum${nMins === 1 ? "" : "s"} and ${nBills} bill${nBills === 1 ? "" : "s"}.</b> Each line below says what it pays.</p>` : ""}
-      ${dups ? `<p class="note">${dups} already in the tracker are unticked so they aren't saved twice.</p>` : ""}
+      ${dups ? `<p class="note">Already in the tracker, so left unticked: ${dups}.</p>` : ""}
       <p class="note">Change any line's category and the tracker remembers it for that store next time.</p>
     </div>
     <div class="rows">${rows.map(r => `<div class="row" data-css="grid-template-columns:28px minmax(0,1fr) auto">
       <input type="checkbox" id="imp-on-${r.i}" data-imp="${r.i}" aria-label="Include" ${r.on ? "checked" : ""} data-css="width:18px;height:18px">
       <div><div class="name">${esc(r.name)}</div><div class="meta">${fmtShort(r.date)} · ${esc(r.why)}${r.dup ? ` <span class="chip plain">Already logged</span>` : ""}${r.check ? ` <span class="chip warn">Check</span>` : ""}${!r.debit ? ` <span class="chip info">Money in</span>` : ""}</div>
         ${cov[r.i] ? `<div data-css="margin-top:4px"><span class="chip ${cov[r.i].cls}" data-css="white-space:normal">${esc(cov[r.i].txt)}</span></div>` : ""}
-        <select class="btn" id="imp-v-${r.i}" data-impv="${r.i}" data-css="margin-top:6px;max-width:100%">${targetOptions(r.v)}</select></div>
+        <select class="btn" id="imp-v-${r.i}" data-impv="${r.i}" aria-label="Category for ${esc(r.name)}" data-css="margin-top:6px;max-width:100%">${targetOptions(r.v)}</select></div>
       <div class="right"><span class="amt num">${r.debit ? "" : "+"}${money(r.amount, true)}</span></div></div>`).join("")}</div></div>`;
 }
 async function runImport() {
@@ -368,7 +368,7 @@ async function runImport() {
     for (const r of IMP.rows) if (r.v !== r.auto && r.debit) { const k = merchantKey(r.name); if (k) learned[k] = r.v; }
     if (Object.keys(learned).length) await store.patch("rules", learned);
     IMP.rows = null; IMP.text = "";
-    toast(`Saved ${ns} purchases, ${np} payments, ${nb} bills`);
+    toast(`Saved ${ns} ${ns === 1 ? "purchase" : "purchases"}, ${np} ${np === 1 ? "payment" : "payments"}, ${nb} ${nb === 1 ? "bill" : "bills"}`);
   } catch (x) { toast((x && x.message) || "Import stopped partway. Paste again; saved lines show as already logged."); IMP.rows = null; }
   IMP.busy = false; renderSpend();
 }
@@ -576,7 +576,7 @@ function openDialog(html, onSubmit, extraBtn) {
   });
   const first = $("#dlg input, #dlg select"); if (first) first.focus();
 }
-function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
 const num = (fd, k) => parseFloat(fd.get(k));
 const slug = s => (s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "item") + "-" + Math.random().toString(36).slice(2, 6);
 
