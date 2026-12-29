@@ -36,6 +36,16 @@ export const projects = [
     technologies: ["Python", "scikit-learn", "machine learning"],
   },
   {
+    id: "debt",
+    path: "/projects/debt-tracker/",
+    title: "Debt Tracker",
+    date: "2026",
+    description:
+      "A budgeting app that shows when each debt will be paid off, what every paycheck has to cover, and how one extra payment changes the finish date. The demo runs on made-up people and numbers. Built with help from Claude, an AI assistant.",
+    technologies: ["JavaScript", "HTML", "CSS"],
+    demo: "/demos/debt-tracker/",
+  },
+  {
     id: "kitchen",
     path: "/projects/lean-kitchen/",
     title: "The Lean Kitchen",

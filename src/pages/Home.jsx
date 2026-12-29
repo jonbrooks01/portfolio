@@ -3,7 +3,7 @@ import RouteDemo from "../components/RouteDemo";
 import FraudDemo from "../components/FraudDemo";
 import { earlierProjects, experience, profile, projects, skills } from "../data/portfolio";
 
-const [delivery, fraud, kitchen] = projects;
+const [delivery, fraud, debt, kitchen] = projects;
 
 function ProjectText({ project, more }) {
   return (
@@ -13,6 +13,7 @@ function ProjectText({ project, more }) {
       <p>{project.description}</p>
       <p className="links">
         <a href={project.path}>{more}</a>
+        {project.demo && <a href={project.demo}>Open the live demo</a>}
         {project.url && <a href={project.url}>See the code</a>}
       </p>
     </div>
@@ -48,6 +49,12 @@ export default function Home() {
           <article className="project">
             <ProjectText project={fraud} more="What the results mean" />
             <FraudDemo />
+          </article>
+          <article className="project">
+            <ProjectText project={debt} more="How the payoff plan works" />
+            <a href={debt.demo}>
+              <img src="/images/debt-tracker.jpg" alt="Open the Debt Tracker demo, which shows a chart of total owed falling to zero" width="1400" height="896" loading="lazy" />
+            </a>
           </article>
           <article className="project">
             <ProjectText project={kitchen} more="How the app is put together" />

@@ -1,6 +1,6 @@
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
-import { DeliveryPage, FraudPage, KitchenPage } from "./pages/CaseStudies";
+import { DebtPage, DeliveryPage, FraudPage, KitchenPage } from "./pages/CaseStudies";
 import NotFound from "./pages/NotFound";
 
 export const pages = {
@@ -18,6 +18,11 @@ export const pages = {
     Page: FraudPage,
     title: "Credit Card Fraud Detection | Jonathan Brooks",
     description: "A random forest model for card fraud, and why 99.95% accuracy is the wrong thing to look at.",
+  },
+  "/projects/debt-tracker/": {
+    Page: DebtPage,
+    title: "Debt Tracker | Jonathan Brooks",
+    description: "A budgeting app that works out when each debt ends and what every paycheck has to cover. Try the live demo.",
   },
   "/projects/lean-kitchen/": {
     Page: KitchenPage,

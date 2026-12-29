@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Debt Tracker demo | Jonathan Brooks</title>
+    <meta name="description" content="A working demo of a household debt tracker, filled with made-up people, lenders, and amounts." />
+    <link rel="canonical" href="https://jonathan-brooks-portfolio.netlify.app/demos/debt-tracker/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+<aside class="demo-bar" aria-label="About this demo"><p>Demo. The people, lenders, and amounts are made up. Reload to start over.</p><a href="/projects/debt-tracker/">About this project</a></aside>
+<main class="wrap">
+  <header>
+    <div>
+      <h1>Debt Tracker</h1>
+      <div class="muted small" id="planline">Plan</div>
+    </div>
+    <div class="hright"><button class="btn" data-act="settings">Settings</button></div>
+  </header>
+
+  <section class="band" aria-label="Summary">
+    <div class="stat">
+      <div class="label">Owed on cards, loans &amp; pay-later</div>
+      <div class="big" id="s-total">—</div>
+      <div class="sub" id="s-down"></div>
+    </div>
+    <div class="stat">
+      <div class="label">Monthly minimums</div>
+      <div class="big" id="s-mins">—</div>
+      <div class="sub" id="s-comfort"></div>
+      <div class="meter" aria-hidden="true"><span id="s-meter"></span></div>
+    </div>
+    <div class="stat">
+      <div class="label">Spent this week</div>
+      <div class="big" id="s-week">—</div>
+      <div class="sub" id="s-weeksub">of the weekly limit</div>
+      <div class="meter" id="s-wmeter" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <section aria-label="Milestones">
+    <div class="miles" id="miles">
+      <div class="mile"><span class="what">Pay-later plans paid off</span><span class="when">—</span></div>
+      <div class="mile"><span class="what">No overtime needed</span><span class="when">—</span></div>
+      <div class="mile"><span class="what">Comfortable</span><span class="when">—</span></div>
+      <div class="mile"><span class="what">Debt-free</span><span class="when">—</span></div>
+    </div>
+    <p class="note">Projected from today's balances and the monthly debt budget. Labels compare with the original plan.</p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" aria-selected="true" id="t-month" aria-controls="p-month" data-tab="month">This month</button>
+    <button role="tab" aria-selected="false" id="t-payday" aria-controls="p-payday" data-tab="payday">Payday</button>
+    <button role="tab" aria-selected="false" id="t-spend" aria-controls="p-spend" data-tab="spend">Spending</button>
+    <button role="tab" aria-selected="false" id="t-debts" aria-controls="p-debts" data-tab="debts">Debts</button>
+    <button role="tab" aria-selected="false" id="t-whatif" aria-controls="p-whatif" data-tab="whatif">What-if</button>
+    <button role="tab" aria-selected="false" id="t-pay" aria-controls="p-pay" data-tab="pay">Payments</button>
+  </div>
+
+  <section class="panel" role="tabpanel" aria-labelledby="t-month" id="p-month"></section>
+  <section class="panel" role="tabpanel" aria-labelledby="t-payday" id="p-payday" hidden></section>
+  <section class="panel" role="tabpanel" aria-labelledby="t-spend" id="p-spend" hidden></section>
+  <section class="panel" role="tabpanel" aria-labelledby="t-debts" id="p-debts" hidden></section>
+  <section class="panel" role="tabpanel" aria-labelledby="t-whatif" id="p-whatif" hidden></section>
+  <section class="panel" role="tabpanel" aria-labelledby="t-pay" id="p-pay" hidden></section>
+</main>
+<button class="fab" data-act="pay" data-id="">+ Log payment</button>
+<div id="modal"></div>
+<script type="module" src="app.js"></script>
+  </body>
+</html>

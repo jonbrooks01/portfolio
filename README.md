@@ -37,6 +37,10 @@ The browser tests check every page in both themes for errors and accessibility i
 python3 scripts/export_route.py path/to/Package-Delivery src/data/route.json
 ```
 
+## The debt tracker demo
+
+`public/demos/debt-tracker/` is a small standalone app. All of its people, lenders, stores, and amounts are made up in `data.js`, and changes are kept in memory until the page reloads.
+
 ## Hosting
 
 `netlify.toml` sets the build command, the security headers, and the redirect from the old `/about` page.

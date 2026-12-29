@@ -36,7 +36,7 @@ for (const [path, page] of Object.entries(pages)) await write(`build${path}index
 await write("build/404.html", null, notFound);
 await writeFile(
   "build/sitemap.xml",
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.keys(pages).map((p) => `  <url><loc>${site}${p}</loc></url>`).join("\n")}\n</urlset>\n`
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...Object.keys(pages), "/demos/debt-tracker/"].map((p) => `  <url><loc>${site}${p}</loc></url>`).join("\n")}\n</urlset>\n`
 );
 await rm(".ssr", { recursive: true });
 console.log(`Wrote ${Object.keys(pages).length} pages and 404.html`);

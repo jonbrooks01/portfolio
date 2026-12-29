@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const paths = ["/", "/projects/package-delivery/", "/projects/fraud-detection/", "/projects/lean-kitchen/"];
+const paths = ["/", "/projects/package-delivery/", "/projects/fraud-detection/", "/projects/debt-tracker/", "/projects/lean-kitchen/", "/demos/debt-tracker/"];
 
 for (const path of [...paths, "/missing/"]) {
   for (const colorScheme of ["light", "dark"]) {
@@ -68,4 +68,31 @@ test("the fraud chart switches models, and the theme is remembered", async ({ pa
   await page.getByRole("button", { name: "Dark theme" }).click();
   await page.goto("/projects/fraud-detection/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
+test("every tab of the debt demo is accessible", async ({ page }) => {
+  await page.goto("/demos/debt-tracker/");
+  for (const name of ["This month", "Payday", "Spending", "Debts", "What-if", "Payments"]) {
+    await page.getByRole("tab", { name }).click();
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.map((v) => `${name} ${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+  }
+});
+
+test("the debt demo takes a payment, imports transactions, and shows a what-if", async ({ page }) => {
+  await page.goto("/demos/debt-tracker/");
+  const total = page.locator("#s-total");
+  const before = await total.innerText();
+  await page.getByRole("button", { name: "+ Log payment" }).click();
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(total).not.toHaveText(before);
+  await page.getByRole("tab", { name: "Spending" }).click();
+  await page.getByRole("button", { name: "Use sample transactions" }).click();
+  await page.getByRole("button", { name: "Read transactions" }).click();
+  await page.getByRole("button", { name: /^Import \d/ }).click();
+  await expect(page.getByText(/^Saved \d+ purchases/)).toBeVisible();
+  await page.getByRole("tab", { name: "What-if" }).click();
+  await page.getByLabel("One-time extra payment").fill("2000");
+  await page.keyboard.press("Tab");
+  await expect(page.getByText(/^saves \$/)).toBeVisible();
 });

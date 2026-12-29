@@ -102,6 +102,42 @@ export function FraudPage() {
   );
 }
 
+export function DebtPage() {
+  return (
+    <CaseStudy
+      id="debt"
+      lead="Most budget apps show where the money went. This one works out where it has to go next, and when the debt ends."
+      facts={[["Built with", "JavaScript, HTML, and CSS, with no framework"], ["Data in the demo", "Made up, and never leaves your browser"], ["Help", "Built with Claude, an AI assistant"]]}
+    >
+      <p className="demo-link"><a className="button" href="/demos/debt-tracker/">Open the live demo</a></p>
+      <a href="/demos/debt-tracker/">
+        <img src="/images/debt-tracker.jpg" alt="Open the Debt Tracker demo, which shows a chart of total owed falling to zero" width="1400" height="896" />
+      </a>
+
+      <h2>Try these first</h2>
+      <ul>
+        <li>On What-if, add a one-time extra payment and watch the debt-free date move.</li>
+        <li>On Payday, change a paycheck and see how much is safe to put toward debt.</li>
+        <li>On Spending, load the sample transactions and let the app sort them.</li>
+        <li>On Debts, change the payoff order.</li>
+      </ul>
+
+      <h2>How the payoff plan works</h2>
+      <p>The app plays out each coming month in order. Interest is added, every open debt gets its minimum, and whatever is left of the monthly budget goes to the first debt on the list. When a debt is gone, its minimum moves to the next one.</p>
+      <p>The same function runs for the current path and for a what-if, so the two can always be compared fairly. It also handles rates that change when a promotion ends.</p>
+
+      <h2>What each paycheck has to cover</h2>
+      <p>A monthly budget can balance and still leave you short in the second week. The payday view looks two pay periods ahead. If the next one can't cover its own bills, it holds money back from this one before calling anything extra.</p>
+
+      <h2>Sorting pasted transactions</h2>
+      <p>Pasted bank lines are matched to a spending category, a bill, or a debt. If a name isn't recognized, the app looks for an unpaid bill with the same amount and a nearby due date. It flags guesses for review, skips lines that are already saved, and remembers corrections.</p>
+
+      <h2>Keeping private data out</h2>
+      <p>An app like this holds the kind of details nobody should publish. For this demo, the database was replaced with a small in-memory store and every person, lender, store, and amount was invented. The page's security policy also blocks it from contacting any other site.</p>
+    </CaseStudy>
+  );
+}
+
 export function KitchenPage() {
   return (
     <CaseStudy
