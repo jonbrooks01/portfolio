@@ -13,32 +13,36 @@ export const profile = {
   ],
 };
 
-// "url" is optional. Leave it out until a project has a public link.
+export const site = "https://jonathan-brooks-portfolio.netlify.app";
+
 export const projects = [
   {
+    id: "delivery",
+    path: "/projects/package-delivery/",
+    title: "Package Delivery Router",
+    date: "2026",
+    description:
+      "Python that loads 40 packages onto three trucks and drives the day with no missed deadlines, in 123.3 miles against a 140-mile limit. Move the clock, or slow the trucks down and see when the plan breaks.",
+    technologies: ["Python", "algorithms", "27 automated tests"],
+    url: "https://github.com/jonbrooks01/Package-Delivery",
+  },
+  {
     id: "fraud",
+    path: "/projects/fraud-detection/",
     title: "Credit Card Fraud Detection",
     date: "2026",
     description:
-      "A random forest model trained on nearly 1 million synthetic card transactions, where only 0.1% are fraud. On the test set, the baseline model caught 118 of 198 fraud cases with 92% precision. Tuned with 5-fold cross-validation and grid search.",
+      "A random forest model that looks for fraud in nearly 1 million synthetic card transactions, where only 1 in 1,000 is fraud.",
     technologies: ["Python", "scikit-learn", "machine learning"],
   },
   {
     id: "kitchen",
+    path: "/projects/lean-kitchen/",
     title: "The Lean Kitchen",
     date: "2026",
     description:
-      "A meal-planning web app with 958 gluten-free recipes. It builds a weekly plan, combines the shopping list, and scales recipes to the number of people. Built with help from Claude, an AI assistant.",
+      "A meal-planning web app with 958 gluten-free recipes. It plans the week, combines the shopping list, and scales recipes to the number of people. Built with help from Claude, an AI assistant.",
     technologies: ["JavaScript", "HTML", "CSS"],
-  },
-  {
-    id: "delivery",
-    title: "Package Delivery Router",
-    date: "2026",
-    description:
-      "A routing simulation that delivers 40 packages across three trucks with no missed deadlines in 123.3 miles, against a 140-mile limit. Includes a self-resizing hash table written from scratch and 27 automated tests.",
-    technologies: ["Python", "algorithms"],
-    url: "https://github.com/jonbrooks01/Package-Delivery",
   },
 ];
 
